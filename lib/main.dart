@@ -326,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
         recognizedText = query;
         _detectedLabel = '';
         healthAdvice =
-            "No match found. Try: sleep, water, exercise, diet, stress, malaria, cold, fever or emergency.";
+            "No match found. Please explore the knowledge section for some health-related advice.";
       });
     }
     _speakAdvice();

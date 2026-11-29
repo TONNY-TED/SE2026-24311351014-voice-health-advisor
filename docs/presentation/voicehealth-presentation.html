@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VoiceHealth — Presentation</title>
+<style>
+  :root {
+    --brand: #1e3a8a;
+    --brand-deep: #0037af;
+    --overlay: rgba(0, 34, 102, 0.55);
+    --ink: #0f172a;
+    --paper: #f8fafc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: #020617;
+    color: #e2e8f0;
+  }
+  .slide {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7vh 8vw;
+    page-break-after: always;
+    overflow: hidden;
+  }
+  .slide-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(2, 6, 23, 0.35), rgba(2, 6, 23, 0.55)),
+      linear-gradient(135deg, #1e3a8a 0%, #0037af 55%, #1e3a8a 100%);
+  }
+  .slide-content { position: relative; max-width: 1100px; }
+  .slide-kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: clamp(12px, 1.6vw, 18px);
+    color: #bfdbfe;
+    margin-bottom: 2vh;
+  }
+  h1 {
+    font-size: clamp(38px, 6vw, 84px);
+    line-height: 1.05;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  h2 {
+    font-size: clamp(30px, 4.4vw, 58px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  }
+  .lede {
+    margin-top: 2.5vh;
+    font-size: clamp(17px, 2.2vw, 27px);
+    line-height: 1.45;
+    color: #e0e7ff;
+    max-width: 60ch;
+  }
+  ul { margin: 3vh 0 0 0; padding-left: 1.4em; display: grid; gap: 1.6vh; }
+  li { font-size: clamp(16px, 2.1vw, 27px); line-height: 1.4; color: #f1f5f9; }
+  li::marker { color: #93c5fd; }
+  .footnote { margin-top: 4vh; font-size: clamp(12px, 1.5vw, 17px); color: #cbd5e1; }
+  .center { text-align: center; }
+  .tag {
+    display: inline-block;
+    padding: 0.6em 1.6em;
+    border: 2px solid rgba(255,255,255,0.65);
+    border-radius: 999px;
+    color: #fff;
+    font-size: clamp(14px, 1.9vw, 22px);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 3vh;
+  }
+</style>
+</head>
+<body>
+
+<!-- Slide 1: Project Title -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content center">
+    <div class="tag">AI Health Assistant</div>
+    <h1>VoiceHealth</h1>
+    <div class="lede">Speak. Understand. Care.</div>
+    <ul style="text-align:center; list-style:none; max-width:60ch; margin-left:auto; margin-right:auto;">
+      <li>A voice-first AI healthcare assistant for Chichewa-speaking communities.</li>
+      <li>Voice input → speech-to-text → knowledge base → NLP → spoken advice.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 2: Problem Statement -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 2</div>
+    <h2>Problem Statement</h2>
+    <ul>
+      <li>Medical knowledge exists, but mostly in English — Chichewa speakers cannot access it fluently.</li>
+      <li>No voice-first pathway: users must type or translate symptoms themselves.</li>
+      <li>No spoken output in the user's own language; no early emergency triage via speech.</li>
+      <li>Result: low health literacy, delayed care, missed red flags.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 3: Objectives -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 3</div>
+    <h2>Objectives</h2>
+    <ul>
+      <li>Accept real voice input with live waveform, partials, and 3-second silence auto-stop.</li>
+      <li>Convert speech → text (STT) and text → speech (TTS) in English and Chichewa.</li>
+      <li>Search clinical knowledge base and classify intent/emergency via NLP.</li>
+      <li>Deliver spoken, language-matched health advice.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 4: System Features -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 4</div>
+    <h2>System Features</h2>
+    <ul>
+      <li>Mic tap → permission → listening; pulsing mic + ripple; live amplitude waveform; "Listening... Speak now".</li>
+      <li>Live partial transcription feeds the text field; auto-finalise after silence (default 3 s).</li>
+      <li>States: IDLE / LISTENING / PROCESSING / RESULT / ERROR.</li>
+      <li>TTS toggle; advice spoken after processing; Chichewa voice used when Chichewa KB entry is matched.</li>
+      <li>KB browse/search/sources, history, settings.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 5: Requirements Engineering -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 5</div>
+    <h2>Requirements Engineering</h2>
+    <ul>
+      <li>FR01–FR19: registration, login, voice input, STT, TTS, KB search, intent, emergency, fallback, offline, Chichewa speech, content versioning/sync.</li>
+      <li>Status: Built / Partial / New (e.g., FR16 Offline advice → Partial; FR17 Chichewa speech → New).</li>
+      <li>Traceability via use cases, Gherkin tests, SRS, traceability matrix.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 6: System Architecture -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 6</div>
+    <h2>System Architecture</h2>
+    <ul>
+      <li>UI layers: Auth, Intro, Home/Voice, Knowledge, History, Profile, Settings, Sources.</li>
+      <li>Service layers: Auth, Speech, TTS, NLP, KnowledgeBase, Health, History, Sources, External API.</li>
+      <li>Data: JSON knowledge-base assets.</li>
+      <li>Voice flow: Mic → SpeechService → VoiceInputController → final transcript → NlpService → KnowledgeBase → TTS → UI.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 7: Design Patterns -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 7</div>
+    <h2>Design Patterns</h2>
+    <ul>
+      <li><strong>Chain of Responsibility</strong>: emergency triage chain (bleeding, seizure, stroke, …) → urgent referral.</li>
+      <li><strong>Strategy</strong>: EnglishSpeechStrategy / ChichewaSpeechStrategy — language-specific speech processing.</li>
+      <li><strong>Repository</strong>: LocalHealthRepository / RemoteHealthRepository — offline fallback.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 8: Signature Challenge -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 8</div>
+    <h2>Signature Challenge</h2>
+    <ul>
+      <li><strong>Triage Safety</strong> — target: 100% referral accuracy — Status: In Progress.</li>
+      <li><strong>Speech Robustness</strong> — target: 85% intent accuracy — Status: In Progress.</li>
+      <li><strong>Offline Fallback</strong> — core advice without internet — Status: Partial.</li>
+      <li><strong>Content Governance</strong> — source/version/reviewer/status — Status: Partial.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 9: Testing and QA -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 9</div>
+    <h2>Testing and QA</h2>
+    <ul>
+      <li>Unit, integration, characterisation tests; speech accuracy datasets/plans/results; red-flag tests.</li>
+      <li>QA evidence: analyzer clean for app code; Android debug build succeeded; launcher icon/resource issue fixed.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 10: Demonstration -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 10</div>
+    <h2>Demonstration</h2>
+    <ul>
+      <li>Intro slides → welcome loading screen → login.</li>
+      <li>Mic tap → speak → live waveform/partials → silence auto-stop → processing → result → TTS speaks advice (Chichewa when Chichewa entry used).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 11: Lessons Learned -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 11</div>
+    <h2>Lessons Learned</h2>
+    <ul>
+      <li>Voice input needs platform-specific validation (Android RMS vs iOS dBFS).</li>
+      <li>Partial + silence finalisation coordination is error-prone.</li>
+      <li>TTS language must match the KB language.</li>
+      <li>Docs and implementation must evolve together.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Slide 12: Future Work -->
+<section class="slide">
+  <div class="slide-bg"></div>
+  <div class="slide-content">
+    <div class="slide-kicker">Slide 12</div>
+    <h2>Future Work</h2>
+    <ul>
+      <li>Complete Chichewa speech recognition support.</li>
+      <li>More device-level accuracy testing.</li>
+      <li>Clinical content governance, content versioning/sync.</li>
+      <li>Broader accessibility and operational monitoring.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

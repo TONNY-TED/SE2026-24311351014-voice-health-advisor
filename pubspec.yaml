@@ -81,6 +81,8 @@ flutter:
     - assets/intro/intro3.png
     # Doctor profile images (flutter_gallery/dr.vitumbiko.jpg).
     - flutter_gallery/
+    # Guidelines Book structured JSON assets (index + one JSON per chapter).
+    - assets/book/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

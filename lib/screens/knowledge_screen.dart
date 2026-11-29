@@ -6,6 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/knowledge_base_service.dart';
+import '../screens/guidelines_book_screen.dart';
 import 'sources_screen.dart';
 
 class KnowledgeScreen extends StatefulWidget {
@@ -152,6 +153,17 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SourcesScreen()),
+              );
+            },
+          ),
+          // Open the Malawi Standard Treatment Guidelines book.
+          IconButton(
+            icon: const Icon(Icons.book_outlined),
+            tooltip: 'Guidelines Book',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const GuidelinesBookScreen()),
               );
             },
           ),

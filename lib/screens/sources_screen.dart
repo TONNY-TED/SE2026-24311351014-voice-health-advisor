@@ -3,6 +3,7 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../screens/guidelines_book_screen.dart';
 import '../services/source_registry.dart';
 
 class SourcesScreen extends StatefulWidget {
@@ -35,11 +36,52 @@ class _SourcesScreenState extends State<SourcesScreen> {
           ? const Center(child: CircularProgressIndicator())
           : ListView.separated(
               padding: const EdgeInsets.all(16),
-              itemCount: _sources!.length,
+              itemCount: _sources!.length + 1,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, i) {
+                // First item: the Malawi Standard Treatment Guidelines book card.
+                if (i == 0) {
+                  return Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Malawi Standard Treatment Guidelines (6th ed.)',
+                            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.), incorporating the Malawi Essential Medicines List (MEML). Lilongwe: Ministry of Health.',
+                            style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Source: MoH, 2023, Malawi Standard Treatment Guidelines, sixth Edition.',
+                            style: TextStyle(fontSize: 12, fontStyle: FontStyle.italic),
+                          ),
+                          const SizedBox(height: 10),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => const GuidelinesBookScreen(),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.menu_book_outlined),
+                            label: const Text('Open Guidelines Book'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+
                 // One card per authority.
-                final s = _sources![i];
+                final s = _sources![i - 1];
                 return Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../main.dart' show HomeScreen;
 import '../services/app_settings_service.dart';
 import '../screens/doctors_screen.dart';
+import '../screens/guidelines_book_screen.dart';
 import '../screens/history_screen.dart';
 import '../screens/knowledge_screen.dart';
 import '../screens/profile_screen.dart';
@@ -70,6 +71,7 @@ class _MainShellState extends State<MainShell> {
     final tabs = [
       HomeScreen(settings: widget.settings),
       const KnowledgeScreen(),
+      GuidelinesBookScreen(settings: widget.settings),
       const HistoryScreen(),
       const DoctorsScreen(),
       ProfileScreen(
@@ -103,6 +105,11 @@ class _MainShellState extends State<MainShell> {
             icon: Icon(Icons.menu_book_outlined),
             selectedIcon: Icon(Icons.menu_book),
             label: 'Knowledge',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.book_outlined),
+            selectedIcon: Icon(Icons.book),
+            label: 'Guidelines Book',
           ),
           NavigationDestination(
             icon: Icon(Icons.history_outlined),

@@ -18,8 +18,9 @@ enum BookView {
 
 class GuidelinesBookScreen extends StatefulWidget {
   final AppSettingsService? settings;
+  final int? initialChapterNumber;
 
-  const GuidelinesBookScreen({super.key, this.settings});
+  const GuidelinesBookScreen({super.key, this.settings, this.initialChapterNumber});
 
   @override
   State<GuidelinesBookScreen> createState() => _GuidelinesBookScreenState();
@@ -67,6 +68,8 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
     if (!mounted) return;
     if (storedProgress != null && storedProgress.chapterNumber != null) {
       _openChapter(storedProgress.chapterNumber!);
+    } else if (widget.initialChapterNumber != null) {
+      _openChapter(widget.initialChapterNumber!);
     } else if (book?.chapters.isNotEmpty == true) {
       final first = book!.chapters.first;
       setState(() {

@@ -185,6 +185,15 @@ class BookService {
   static Future<Book?> loadBook() async {
     try {
       final raw = await rootBundle.loadString(defaultAssetPath);
+      return bookFromJson(raw);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  // Parse a book from a JSON string (used by tests and future remote sources).
+  static Book? bookFromJson(String raw) {
+    try {
       final data = jsonDecode(raw) as Map<String, dynamic>;
       return Book.fromJson(data);
     } catch (_) {
@@ -210,14 +219,22 @@ class BookService {
   // Search the book across chapters / sections / block text.
   static Future<List<Map<String, dynamic>>> searchBook(String query, {int maxResults = 20}) async {
     final book = await loadBook();
-    if (book == null) return const <Map<String, dynamic>>[];
+    return searchBookIn(book, query, maxResults: maxResults);
+  }
+
+  // Search an already-loaded book (pure, testable).
+  static List<Map<String, dynamic>> searchBookIn(Book? book, String query, {int maxResults = 20}) {
+    final empty = <Map<String, dynamic>>[];
+    if (book == null) return empty;
     final q = query.trim().toLowerCase();
-    if (q.isEmpty) return const <Map<String, dynamic>>[];
+    if (q.isEmpty) return empty;
     final results = <Map<String, dynamic>>[];
     for (final chapter in book.chapters) {
       for (final section in chapter.sections) {
         for (final block in section.blocks) {
-          final hay = '${block.type} ${block.text ?? ''} ${block.table?.join(' | ') ?? ''}'.toLowerCase();
+          final text = block.text ?? '';
+          final table = block.table?.join(' | ') ?? '';
+          final hay = '${block.type} $text $table'.toLowerCase();
           if (hay.contains(q)) {
             results.add(<String, dynamic>{
               'chapter': chapter.number,
@@ -233,5 +250,44 @@ class BookService {
       }
     }
     return results.take(maxResults).toList();
+  }
+
+  // Map a knowledge-base topic/condition to a book chapter number for deep
+  // linking from the assistant result to the Guidelines Book reader.
+  static int? chapterForTopic(String topic, String condition) {
+    final haystack = '$topic $condition'.toLowerCase();
+    const mapping = <String, int>{
+      'management of emergencies': 1,
+      'cardiovascular': 2,
+      'central nervous system': 3,
+      'ear, nose and throat': 4,
+      'blood and haematological': 5,
+      'endocrine': 6,
+      'gastro-intestinal': 7,
+      'hepatic': 8,
+      'infectious diseases': 9,
+      'oncology': 10,
+      'musculoskeletal': 11,
+      'sexual and reproductive health': 12,
+      'ophthalmic': 13,
+      'oral and maxillofacial': 14,
+      'parasitic': 15,
+      'respiratory': 16,
+      'sti': 17,
+      'skin': 18,
+      'vaccinations': 19,
+      'wounds, bites, stings and burns': 20,
+      'renal': 21,
+      'poisoning': 22,
+      'nutritional': 23,
+      'psychiatric': 24,
+      'palliative care': 25,
+      'anaesthesia and critical care': 26,
+      'melf index': 27,
+    };
+    for (final entry in mapping.entries) {
+      if (haystack.contains(entry.key)) return entry.value;
+    }
+    return null;
   }
 }

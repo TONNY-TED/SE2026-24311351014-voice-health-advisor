@@ -10,6 +10,7 @@ import 'package:healthcare_assistant/services/tts_service.dart';
 // Import Authentication Module (register / login / saved profile)
 import 'package:healthcare_assistant/services/auth_service.dart';
 import 'package:healthcare_assistant/services/app_settings_service.dart';
+import 'package:healthcare_assistant/services/book_service.dart';
 import 'package:healthcare_assistant/services/health_service.dart';
 import 'package:healthcare_assistant/services/knowledge_base_service.dart';
 import 'package:healthcare_assistant/services/local_db_service.dart';
@@ -18,6 +19,7 @@ import 'package:healthcare_assistant/screens/login_screen.dart';
 import 'package:healthcare_assistant/screens/sources_screen.dart';
 import 'package:healthcare_assistant/screens/history_screen.dart';
 import 'package:healthcare_assistant/screens/profile_screen.dart';
+import 'package:healthcare_assistant/screens/guidelines_book_screen.dart';
 import 'package:healthcare_assistant/widgets/main_shell.dart';
 import 'package:healthcare_assistant/widgets/onboarding_tutorial.dart';
 import 'package:healthcare_assistant/widgets/loading_screen.dart';
@@ -296,6 +298,17 @@ class _HomeScreenState extends State<HomeScreen> {
       final result = NlpService.parse(query, _kbEntries);
       if (result.entry != null) {
         final body = result.entry!.formattedAdvice;
+        // Deep link: when the NLP topic maps to a Guidelines Book chapter,
+        // open that chapter in the book reader.
+        final int? bookChapter = BookService.chapterForTopic(result.topic, result.condition);
+        if (bookChapter != null) {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (_) => GuidelinesBookScreen(initialChapterNumber: bookChapter),
+            ),
+          );
+        }
         setState(() {
           recognizedText = query;
           _detectedLabel =

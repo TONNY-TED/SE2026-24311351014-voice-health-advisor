@@ -6,7 +6,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../services/knowledge_base_service.dart';
-import '../screens/guidelines_book_screen.dart';
+import '../screens/guidelines_hub_screen.dart';
 import 'sources_screen.dart';
 
 class KnowledgeScreen extends StatefulWidget {
@@ -156,14 +156,16 @@ class _KnowledgeScreenState extends State<KnowledgeScreen> {
               );
             },
           ),
-          // Open the Malawi Standard Treatment Guidelines book.
+          // Open the guidelines hub: choose the PDF or the in-app book.
           IconButton(
-            icon: const Icon(Icons.book_outlined),
-            tooltip: 'Guidelines Book',
+            icon: const Icon(Icons.description_outlined),
+            tooltip: 'Guidelines',
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const GuidelinesBookScreen()),
+                MaterialPageRoute(
+                  builder: (_) => const GuidelinesHubScreen(),
+                ),
               );
             },
           ),

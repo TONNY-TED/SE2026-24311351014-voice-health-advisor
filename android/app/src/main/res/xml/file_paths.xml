@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paths shared through the FileProvider used by the Guidelines PDF feature.
+     path_provider's temporary directory is the app cache directory. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="guidelines" path="." />
+</paths>

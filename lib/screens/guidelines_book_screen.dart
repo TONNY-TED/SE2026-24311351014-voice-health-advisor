@@ -3,7 +3,7 @@
 // Reader supports next/prev pages, go-to-chapter, page indicator, font size,
 // light/dark/sepia theme, bookmarks, continue-where-left-off and in-book search.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:async';
 
 import '../services/app_settings_service.dart';
@@ -44,6 +44,7 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
   final TextEditingController _searchController = TextEditingController();
   List<Map<String, dynamic>> _searchResults = const <Map<String, dynamic>>[];
   bool _showSearch = false;
+  bool _bookLoadFailed = false;
 
   @override
   void initState() {
@@ -63,7 +64,10 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
   Future<void> _loadBook() async {
     final book = await BookService.loadBook();
     if (!mounted) return;
-    setState(() => _book = book);
+    setState(() {
+      _book = book;
+      _bookLoadFailed = book == null;
+    });
     final storedProgress = await _settings.getBookProgress();
     if (!mounted) return;
     if (storedProgress != null && storedProgress.chapterNumber != null) {
@@ -102,30 +106,59 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
 
   void _goToNextSection() {
     if (_book == null || _chapterNumber == null) return;
-    final chapters = _book!.chapters.where((c) => c.number == _chapterNumber).toList();
-    if (chapters.isEmpty) return;
-    final ch = chapters.first;
+    final sorted = [..._book!.chapters]..sort((a, b) => a.number.compareTo(b.number));
+    final idx = sorted.indexWhere((c) => c.number == _chapterNumber);
+    if (idx < 0) return;
+    final ch = sorted[idx];
     if (_sectionIndex < ch.sections.length - 1) {
+      // Next section inside the current chapter.
       setState(() {
         _sectionIndex += 1;
         _pageBlocks = ch.sections[_sectionIndex].blocks;
         _pagePrintedPage = ch.sections[_sectionIndex].printedPage ?? ch.printedPage;
       });
       unawaited(_saveProgress());
+      return;
+    }
+    // At the last section: move to the first section of the next chapter.
+    if (idx + 1 < sorted.length) {
+      final next = sorted[idx + 1];
+      setState(() {
+        _chapterNumber = next.number;
+        _sectionIndex = 0;
+        _pageBlocks = next.sections.isNotEmpty ? next.sections.first.blocks : const <ContentBlock>[];
+        _pagePrintedPage = next.sections.isNotEmpty ? (next.sections.first.printedPage ?? next.printedPage) : next.printedPage;
+      });
+      unawaited(_saveProgress());
     }
   }
 
   void _goToPrevSection() {
-    if (_chapterNumber == null) return;
-    final chapters = _book?.chapters.where((c) => c.number == _chapterNumber).toList() ?? const <Chapter>[];
-    if (chapters.isEmpty || _sectionIndex == 0) return;
-    final ch = chapters.first;
-    setState(() {
-      _sectionIndex -= 1;
-      _pageBlocks = ch.sections[_sectionIndex].blocks;
-      _pagePrintedPage = ch.sections[_sectionIndex].printedPage ?? ch.printedPage;
-    });
-    unawaited(_saveProgress());
+    if (_book == null || _chapterNumber == null) return;
+    final sorted = [..._book!.chapters]..sort((a, b) => a.number.compareTo(b.number));
+    final idx = sorted.indexWhere((c) => c.number == _chapterNumber);
+    if (idx < 0) return;
+    if (_sectionIndex > 0) {
+      // Previous section inside the current chapter.
+      setState(() {
+        _sectionIndex -= 1;
+        _pageBlocks = sorted[idx].sections[_sectionIndex].blocks;
+        _pagePrintedPage = sorted[idx].sections[_sectionIndex].printedPage ?? sorted[idx].printedPage;
+      });
+      unawaited(_saveProgress());
+      return;
+    }
+    // At the first section: move to the last section of the previous chapter.
+    if (idx > 0) {
+      final prev = sorted[idx - 1];
+      setState(() {
+        _chapterNumber = prev.number;
+        _sectionIndex = prev.sections.isNotEmpty ? prev.sections.length - 1 : 0;
+        _pageBlocks = prev.sections.isNotEmpty ? prev.sections.last.blocks : const <ContentBlock>[];
+        _pagePrintedPage = prev.sections.isNotEmpty ? (prev.sections.last.printedPage ?? prev.printedPage) : prev.printedPage;
+      });
+      unawaited(_saveProgress());
+    }
   }
 
   // ---- Bookmark / progress ----------------------------------------------
@@ -160,7 +193,10 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
         .join(' ');
     if (text.trim().isEmpty) return;
     if (!(_settings.ttsEnabled)) return;
+    // The screen owns its TtsService instance; keep it in sync with Settings.
+    _tts.setEnabled(true);
     await _tts.setLanguage('en-US');
+    await _tts.stop();
     await _tts.speak(text);
   }
 
@@ -222,11 +258,48 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
     }
   }
 
+  // Book failed to load (missing asset, parse error, ...): show a friendly retry.
+  Widget _buildBookError() {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 48, color: Colors.redAccent),
+            const SizedBox(height: 12),
+            const Text(
+              'The Guidelines Book could not be loaded.\nPlease try again.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.icon(
+              onPressed: () {
+                setState(() {
+                  _bookLoadFailed = false;
+                  _book = null;
+                  _view = BookView.cover;
+                });
+                _loadBook();
+              },
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   // Cover page.
   Widget _buildCover() {
     final book = _book;
     if (book == null) {
-      return const Center(child: CircularProgressIndicator());
+      if (!_bookLoadFailed) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      return _buildBookError();
     }
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -259,7 +332,10 @@ class _GuidelinesBookScreenState extends State<GuidelinesBookScreen> {
   Widget _buildToc() {
     final book = _book;
     if (book == null) {
-      return const Center(child: CircularProgressIndicator());
+      if (!_bookLoadFailed) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      return _buildBookError();
     }
     return ListView.builder(
       itemCount: book.chapters.length,

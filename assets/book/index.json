@@ -1,0 +1,665 @@
+{
+  "source_id": "MSTG-6th-2023",
+  "title": "Malawi Standard Treatment Guidelines",
+  "edition": "6th",
+  "edition_year": 2023,
+  "incorporating": "Malawi Essential Medicines List (MEML)",
+  "publisher": "Ministry of Health, Malawi",
+  "printed_pages": 559,
+  "citation": "MoH, 2023, Malawi Standard Treatment Guidelines, sixth Edition.",
+  "full_citation": "Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.), incorporating the Malawi Essential Medicines List (MEML). Lilongwe: Ministry of Health.",
+  "cover_page": 4,
+  "references_page": 5,
+  "contributors_page": 6,
+  "prescribing_guidelines_page": 11,
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Management of Emergencies",
+      "printed_page": 21,
+      "sections": [
+        {
+          "number": "1.1",
+          "title": "Management of Emergencies",
+          "printed_page": 21,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "1.1 Management of Emergencies",
+              "page": 21
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "title": "Cardiovascular",
+      "printed_page": 38,
+      "sections": [
+        {
+          "number": "2.1",
+          "title": "Cardiovascular",
+          "printed_page": 38,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "2.1 Cardiovascular",
+              "page": 38
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 38
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "title": "Central Nervous System",
+      "printed_page": 63,
+      "sections": [
+        {
+          "number": "3.1",
+          "title": "Central Nervous System",
+          "printed_page": 63,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "3.1 Central Nervous System",
+              "page": 63
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 63
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "title": "Ear, Nose and Throat",
+      "printed_page": 95,
+      "sections": [
+        {
+          "number": "4.1",
+          "title": "Ear, Nose and Throat",
+          "printed_page": 95,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "4.1 Ear, Nose and Throat",
+              "page": 95
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "title": "Blood and Haematological",
+      "printed_page": 107,
+      "sections": [
+        {
+          "number": "5.1",
+          "title": "Blood and Haematological",
+          "printed_page": 107,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "5.1 Blood and Haematological",
+              "page": 107
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 107
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "title": "Endocrine",
+      "printed_page": 131,
+      "sections": [
+        {
+          "number": "6.1",
+          "title": "Endocrine",
+          "printed_page": 131,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "6.1 Endocrine",
+              "page": 131
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 131
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "title": "Gastro-intestinal",
+      "printed_page": 147,
+      "sections": [
+        {
+          "number": "7.1",
+          "title": "Gastro-intestinal",
+          "printed_page": 147,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "7.1 Gastro-intestinal",
+              "page": 147
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 147
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "title": "Hepatic",
+      "printed_page": 165,
+      "sections": [
+        {
+          "number": "8.1",
+          "title": "Hepatic",
+          "printed_page": 165,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "8.1 Hepatic",
+              "page": 165
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 165
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "title": "Infectious Diseases",
+      "printed_page": 170,
+      "sections": [
+        {
+          "number": "9.1",
+          "title": "Infectious Diseases",
+          "printed_page": 170,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "9.1 Infectious Diseases",
+              "page": 170
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 170
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "title": "Oncology",
+      "printed_page": 201,
+      "sections": [
+        {
+          "number": "10.1",
+          "title": "Oncology",
+          "printed_page": 201,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "10.1 Oncology",
+              "page": 201
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 201
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 11,
+      "title": "Musculoskeletal",
+      "printed_page": 220,
+      "sections": [
+        {
+          "number": "11.1",
+          "title": "Musculoskeletal",
+          "printed_page": 220,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "11.1 Musculoskeletal",
+              "page": 220
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 220
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 12,
+      "title": "Sexual and Reproductive Health",
+      "printed_page": 240,
+      "sections": [
+        {
+          "number": "12.1",
+          "title": "Sexual and Reproductive Health",
+          "printed_page": 240,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "12.1 Sexual and Reproductive Health",
+              "page": 240
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 13,
+      "title": "Ophthalmic",
+      "printed_page": 283,
+      "sections": [
+        {
+          "number": "13.1",
+          "title": "Ophthalmic",
+          "printed_page": 283,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "13.1 Ophthalmic",
+              "page": 283
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 283
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 14,
+      "title": "Oral and Maxillofacial",
+      "printed_page": 310,
+      "sections": [
+        {
+          "number": "14.1",
+          "title": "Oral and Maxillofacial",
+          "printed_page": 310,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "14.1 Oral and Maxillofacial",
+              "page": 310
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 310
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 15,
+      "title": "Parasitic",
+      "printed_page": 332,
+      "sections": [
+        {
+          "number": "15.1",
+          "title": "Parasitic",
+          "printed_page": 332,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "15.1 Parasitic",
+              "page": 332
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 332
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 16,
+      "title": "Respiratory",
+      "printed_page": 349,
+      "sections": [
+        {
+          "number": "16.1",
+          "title": "Respiratory",
+          "printed_page": 349,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "16.1 Respiratory",
+              "page": 349
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 349
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 17,
+      "title": "STIs",
+      "printed_page": 388,
+      "sections": [
+        {
+          "number": "17.1",
+          "title": "STIs",
+          "printed_page": 388,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "17.1 STIs",
+              "page": 388
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 388
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 18,
+      "title": "Skin",
+      "printed_page": 409,
+      "sections": [
+        {
+          "number": "18.1",
+          "title": "Skin",
+          "printed_page": 409,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "18.1 Skin",
+              "page": 409
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 409
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 19,
+      "title": "Vaccinations",
+      "printed_page": 427,
+      "sections": [
+        {
+          "number": "19.1",
+          "title": "Vaccinations",
+          "printed_page": 427,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "19.1 Vaccinations",
+              "page": 427
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 427
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 20,
+      "title": "Wounds, Bites, Stings and Burns",
+      "printed_page": 430,
+      "sections": [
+        {
+          "number": "20.1",
+          "title": "Wounds, Bites, Stings and Burns",
+          "printed_page": 430,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "20.1 Wounds, Bites, Stings and Burns",
+              "page": 430
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 430
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 21,
+      "title": "Renal",
+      "printed_page": 440,
+      "sections": [
+        {
+          "number": "21.1",
+          "title": "Renal",
+          "printed_page": 440,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "21.1 Renal",
+              "page": 440
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 440
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 22,
+      "title": "Poisoning",
+      "printed_page": 457,
+      "sections": [
+        {
+          "number": "22.1",
+          "title": "Poisoning",
+          "printed_page": 457,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "22.1 Poisoning",
+              "page": 457
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 457
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 23,
+      "title": "Nutritional",
+      "printed_page": 464,
+      "sections": [
+        {
+          "number": "23.1",
+          "title": "Nutritional",
+          "printed_page": 464,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "23.1 Nutritional",
+              "page": 464
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 464
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 24,
+      "title": "Psychiatric",
+      "printed_page": 478,
+      "sections": [
+        {
+          "number": "24.1",
+          "title": "Psychiatric",
+          "printed_page": 478,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "24.1 Psychiatric",
+              "page": 478
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 478
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 25,
+      "title": "Palliative Care",
+      "printed_page": 505,
+      "sections": [
+        {
+          "number": "25.1",
+          "title": "Palliative Care",
+          "printed_page": 505,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "25.1 Palliative Care",
+              "page": 505
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 505
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 26,
+      "title": "Anaesthesia and Critical Care",
+      "printed_page": 525,
+      "sections": [
+        {
+          "number": "26.1",
+          "title": "Anaesthesia and Critical Care",
+          "printed_page": 525,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "26.1 Anaesthesia and Critical Care",
+              "page": 525
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 525
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter": 27,
+      "title": "MEML Index",
+      "printed_page": 531,
+      "sections": [
+        {
+          "number": "27.1",
+          "title": "MEML Index",
+          "printed_page": 531,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "27.1 MEML Index",
+              "page": 531
+            },
+            {
+              "type": "paragraph",
+              "text": "Treatment guidance pending structured extraction from the Malawi Standard Treatment Guidelines (6th ed., incorporating the Malawi Essential Medicines List). Source: Ministry of Health, Malawi. (2023). Malawi Standard Treatment Guidelines (6th ed.). Lilongwe: Ministry of Health.",
+              "page": 531
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

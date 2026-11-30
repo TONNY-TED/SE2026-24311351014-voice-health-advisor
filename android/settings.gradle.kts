@@ -24,3 +24,38 @@ plugins {
 }
 
 include(":app")
+
+// pdfx pins its own AGP/Kotlin versions inside its buildscript. Force the
+// versions this project already uses (and has cached) so Gradle never tries to
+// download a second Android Gradle Plugin just for that plugin.
+gradle.beforeProject {
+    if (name == "pdfx") {
+        buildscript.configurations.all {
+            resolutionStrategy {
+                force("com.android.tools.build:gradle:9.1.1")
+                force("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0")
+            }
+        }
+        configurations.all {
+            resolutionStrategy {
+                force("org.jetbrains.kotlin:kotlin-stdlib:2.4.0")
+            }
+        }
+
+        // pdfx pins compileSdk 35, but only SDK 36 is installed locally.
+        // Run before AGP finalises the DSL and raise it to 36.
+        afterEvaluate {
+            val android = extensions.findByName("android")
+            val setter = android?.javaClass?.methods?.firstOrNull {
+                it.name == "compileSdk" &&
+                    it.parameterTypes.size == 1 &&
+                    it.parameterTypes[0] == Int::class.javaPrimitiveType
+            }
+            try {
+                setter?.invoke(android, 36)
+            } catch (_: Exception) {
+                // Leave pdfx's own compileSdk if the override is not supported.
+            }
+        }
+    }
+}

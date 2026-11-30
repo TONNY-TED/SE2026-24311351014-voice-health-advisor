@@ -20,6 +20,7 @@ import 'package:healthcare_assistant/screens/sources_screen.dart';
 import 'package:healthcare_assistant/screens/history_screen.dart';
 import 'package:healthcare_assistant/screens/profile_screen.dart';
 import 'package:healthcare_assistant/screens/guidelines_book_screen.dart';
+import 'package:healthcare_assistant/screens/guidelines_hub_screen.dart';
 import 'package:healthcare_assistant/widgets/main_shell.dart';
 import 'package:healthcare_assistant/widgets/onboarding_tutorial.dart';
 import 'package:healthcare_assistant/widgets/loading_screen.dart';
@@ -444,6 +445,18 @@ class _HomeScreenState extends State<HomeScreen> {
               Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const HistoryScreen()),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(Icons.menu_book_outlined),
+            tooltip: 'Guidelines',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const GuidelinesHubScreen(),
+                ),
               );
             },
           ),

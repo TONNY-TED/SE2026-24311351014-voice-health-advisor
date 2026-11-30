@@ -43,8 +43,14 @@ dependencies:
   # Open email / WhatsApp apps with prefilled appointment requests.
   url_launcher: ^6.3.1
   flutter_tts: ^4.2.5
+  # Render & display bundled PDFs (pinch-to-zoom, page control, page count).
+  pdfx: ^2.11.1
+  # Temporary directory access (copy bundled PDF for external viewers).
+  # Resolved through the native bridge in MainActivity (no extra plugin).
+
 
   material_ui: any
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -83,6 +89,8 @@ flutter:
     - flutter_gallery/
     # Guidelines Book structured JSON assets (index + one JSON per chapter).
     - assets/book/
+    # Malawi Standard Treatment Guidelines (6th ed, 2023) — PDF for in-app viewer.
+    - assets/guidelines/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

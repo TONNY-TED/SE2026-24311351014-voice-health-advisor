@@ -230,11 +230,13 @@ class BookService {
     if (q.isEmpty) return empty;
     final results = <Map<String, dynamic>>[];
     for (final chapter in book.chapters) {
+      final chapterTitle = chapter.title.toLowerCase();
       for (final section in chapter.sections) {
+        final sectionTitle = '${section.number} ${section.title}'.toLowerCase();
         for (final block in section.blocks) {
           final text = block.text ?? '';
           final table = block.table?.join(' | ') ?? '';
-          final hay = '${block.type} $text $table'.toLowerCase();
+          final hay = '$chapterTitle $sectionTitle ${block.type} $text $table'.toLowerCase();
           if (hay.contains(q)) {
             results.add(<String, dynamic>{
               'chapter': chapter.number,

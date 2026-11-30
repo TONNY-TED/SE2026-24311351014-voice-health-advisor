@@ -47,3 +47,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // FileProvider: hands the bundled Guidelines PDF to another viewer app.
+    implementation("androidx.core:core:1.13.1")
+}

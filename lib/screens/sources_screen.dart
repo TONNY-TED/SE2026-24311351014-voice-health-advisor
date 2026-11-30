@@ -3,6 +3,8 @@
 
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/guidelines_constants.dart';
+import '../screens/guidelines_landing_screen.dart';
 import '../screens/guidelines_book_screen.dart';
 import '../services/source_registry.dart';
 
@@ -36,7 +38,7 @@ class _SourcesScreenState extends State<SourcesScreen> {
           ? const Center(child: CircularProgressIndicator())
           : ListView.separated(
               padding: const EdgeInsets.all(16),
-              itemCount: _sources!.length + 1,
+              itemCount: _sources!.length + 2,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
               itemBuilder: (context, i) {
                 // First item: the Malawi Standard Treatment Guidelines book card.
@@ -80,8 +82,63 @@ class _SourcesScreenState extends State<SourcesScreen> {
                   );
                 }
 
+                // Second item: the bundled official Guidelines PDF.
+                if (i == 1) {
+                  return Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            GuidelinesConstants.landingTitle,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Publisher: ${GuidelinesConstants.publisher}\n'
+                            'Year: ${GuidelinesConstants.editionYear}   '
+                            'Edition: ${GuidelinesConstants.edition}',
+                            style: TextStyle(fontSize: 12),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            GuidelinesConstants.fullCitation,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontStyle: FontStyle.italic,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Notes: ${GuidelinesConstants.sourcesNotes}',
+                            style: TextStyle(fontSize: 12),
+                          ),
+                          const SizedBox(height: 10),
+                          ElevatedButton.icon(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      const GuidelinesLandingScreen(),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.picture_as_pdf_outlined),
+                            label: const Text('Open Guidelines PDF'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+
                 // One card per authority.
-                final s = _sources![i - 1];
+                final s = _sources![i - 2];
                 return Card(
                   child: Padding(
                     padding: const EdgeInsets.all(14),
